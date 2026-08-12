@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONBOARDING FORM</title>
+<meta name="description" content="The single form designed to help us define your positioning, shape your content strategy, and build a clear long-term vision for your personal brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#D9FF3D; --magenta:#FF2E7E; --violet:#6B3BFF; --cyan:#3DE8FF;
+  --ink:#0B0B0B; --cream:#FFF6E5;
+  --display:"Anton",Impact,sans-serif;
+  --wide:"Syne",sans-serif;
+  --body:-apple-system,"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+  --mono:"Space Mono",monospace;
+  --edge:3px solid var(--ink);
+  --pop:8px 8px 0 var(--ink);
+  --pop-sm:5px 5px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);
+     font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+
+h1,h2{margin:0;text-transform:uppercase}
+h1{font-family:var(--display);font-size:clamp(2.7rem,9vw,5.8rem);line-height:.95;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:clamp(1.75rem,5.4vw,3.2rem);line-height:.95;letter-spacing:-.015em}
+p{margin:0 0 1.05em}
+.tag{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.outline{-webkit-text-stroke:2px var(--ink);color:transparent;paint-order:stroke fill;display:inline-block;margin-top:.04em}
+
+/* ══════ CATS ══════ */
+.cat{display:block;width:100%;height:100%}
+.cat-slot{position:absolute;pointer-events:none}
+.step-head{position:relative}
+.step-head .cat-slot{width:74px;height:74px;top:-26px;right:-14px;transform:rotate(9deg)}
+.step-head .cat-slot .cat{color:var(--cream)}
+.step[data-step="5"] .step-head .cat-slot .cat{color:var(--lime)}
+@media(max-width:600px){.step-head .cat-slot{width:56px;height:56px;top:-20px;right:-8px}}
+
+.catsticker{display:inline-flex;align-items:center;gap:11px;background:var(--cream);
+  border:var(--edge);box-shadow:var(--pop-sm);padding:9px 15px 9px 11px;
+  font-family:var(--wide);font-weight:800;text-transform:uppercase;font-size:.78rem}
+.catsticker .cat{width:32px;height:32px;color:var(--lime);flex:none}
+
+.catrow{display:flex;gap:14px;align-items:flex-end;margin-top:34px;flex-wrap:wrap}
+.catbig{width:96px;height:96px;border:var(--edge);box-shadow:var(--pop-sm);
+        background:var(--ink);padding:9px}
+.catbig .cat{color:var(--lime)}
+.catbig.b2{background:var(--magenta);transform:rotate(-4deg)}
+.catbig.b2 .cat{color:var(--cream)}
+.catbig.b3{background:var(--violet);transform:rotate(3deg)}
+.catbig.b3 .cat{color:var(--cyan)}
+
+.done .catbig{width:120px;height:120px;padding:12px}
+@media(max-width:600px){
+  .catbig{width:74px;height:74px;padding:7px}
+  .done .catbig{width:88px;height:88px;padding:9px}
+}
+
+/* ══════ TOP BAR ══════ */
+.topbar{position:sticky;top:0;z-index:900;background:var(--ink);color:var(--cream);
+        border-bottom:var(--edge);display:none}
+.topbar-in{max-width:820px;margin:0 auto;padding:11px 24px 0}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.topbar .brandmark{font-family:var(--wide);font-weight:800;text-transform:uppercase;
+                   font-size:.88rem;letter-spacing:.02em;color:var(--lime);
+                   display:flex;align-items:center;gap:9px}
+.topbar .brandmark .cat{width:24px;height:24px;color:var(--lime);flex:none}
+.topbar .stepcount{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+                   text-transform:uppercase;font-variant-numeric:tabular-nums}
+.track{height:12px;margin-top:11px;background:rgba(255,246,229,.16);
+       border-top:3px solid var(--cream);position:relative;overflow:hidden}
+.track-fill{position:absolute;inset:0 auto 0 0;width:0%;background:var(--lime);
+            transition:width .38s cubic-bezier(.2,.9,.2,1)}
+
+/* ══════ MARQUEE ══════ */
+.marquee{background:var(--ink);color:var(--lime);border-bottom:var(--edge);
+  overflow:hidden;padding:11px 0;white-space:nowrap}
+.marquee .mtrack{display:inline-flex;animation:slide 30s linear infinite;will-change:transform}
+.marquee span{font-family:var(--display);font-size:clamp(1.1rem,2.6vw,1.7rem);
+  text-transform:uppercase;padding-right:30px}
+.marquee .dot{color:var(--magenta)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════ INTRO ══════ */
+.intro{padding:clamp(44px,7vw,78px) 0 clamp(50px,8vw,90px)}
+.intro .tag{display:block;margin-bottom:16px;color:var(--ink)}
+.intro h1{margin:0 0 26px}
+.lede{font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.5;max-width:56ch;font-weight:500}
+.stickers{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0;align-items:center}
+.sticker{display:inline-block;background:var(--ink);color:var(--lime);font-family:var(--wide);
+  font-weight:800;text-transform:uppercase;font-size:.78rem;padding:9px 15px;
+  border:var(--edge);box-shadow:var(--pop-sm)}
+.sticker.pink{background:var(--magenta);color:var(--cream)}
+.sticker.cyan{background:var(--cyan);color:var(--ink)}
+.rot-l{transform:rotate(-3deg)} .rot-r{transform:rotate(2.5deg)} .rot-l2{transform:rotate(-1.2deg)}
+
+/* ══════ STEPS ══════ */
+main{padding-bottom:120px}
+.step{display:none}
+.step.active{display:block;animation:rise .38s cubic-bezier(.2,.9,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.step-head{border:var(--edge);box-shadow:var(--pop);padding:26px 24px 24px;
+           margin:44px 0 30px;background:var(--lime)}
+.step[data-step="2"] .step-head{background:var(--cyan)}
+.step[data-step="3"] .step-head{background:var(--magenta);color:var(--cream)}
+.step[data-step="4"] .step-head{background:var(--violet);color:var(--cream)}
+.step[data-step="5"] .step-head{background:var(--ink);color:var(--cream)}
+.step-head .tag{display:block;margin-bottom:12px}
+.step[data-step="3"] .step-head .tag,
+.step[data-step="4"] .step-head .tag,
+.step[data-step="5"] .step-head .tag{color:var(--lime)}
+.step-head h2{margin-bottom:12px}
+.step[data-step="3"] .step-head .outline,
+.step[data-step="4"] .step-head .outline,
+.step[data-step="5"] .step-head .outline{-webkit-text-stroke-color:var(--cream)}
+.step-head p{margin:0;font-size:.98rem;font-weight:500;max-width:52ch}
+
+/* ══════ FIELDS ══════ */
+.field{background:var(--cream);border:var(--edge);box-shadow:var(--pop-sm);
+       padding:22px 22px 20px;margin-bottom:22px}
+.field.invalid{box-shadow:5px 5px 0 var(--magenta);border-color:var(--magenta)}
+.q{font-family:var(--wide);font-weight:800;font-size:1.02rem;line-height:1.25;
+   text-transform:uppercase;letter-spacing:-.01em;margin:0 0 6px}
+.req{color:var(--magenta)}
+.hint{font-size:.9rem;line-height:1.5;margin:0 0 14px;font-weight:400;opacity:.78}
+.q:last-of-type{margin-bottom:14px}
+
+input[type=text],input[type=email],input[type=tel],textarea{
+  width:100%;font-family:var(--body);font-size:1rem;color:var(--ink);
+  background:#fff;border:var(--edge);border-radius:0;
+  padding:12px 14px;outline:none;resize:vertical;
+  transition:box-shadow .14s ease,transform .14s ease,background .14s}
+textarea{min-height:104px;line-height:1.5}
+input:focus,textarea:focus{background:#fff;box-shadow:var(--pop-sm);transform:translate(-2px,-2px)}
+::placeholder{color:#9a927f;opacity:1}
+.field.invalid input,.field.invalid textarea{border-color:var(--magenta)}
+
+/* options */
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:flex-start;gap:13px;background:#fff;
+     border:var(--edge);padding:13px 15px;cursor:pointer;font-size:.97rem;
+     transition:box-shadow .13s ease,transform .13s ease,background .13s}
+.opt:hover{box-shadow:var(--pop-sm);transform:translate(-2px,-2px)}
+.opt input{accent-color:var(--ink);width:18px;height:18px;margin:2px 0 0;flex:none;cursor:pointer}
+.opt.sel{background:var(--lime);box-shadow:var(--pop-sm);transform:translate(-2px,-2px)}
+.opt span{flex:1;font-weight:600}
+.opt small{display:block;font-weight:400;font-size:.85rem;opacity:.72;margin-top:3px}
+
+.err-msg{display:none;font-family:var(--mono);font-size:.76rem;font-weight:700;
+         letter-spacing:.06em;text-transform:uppercase;color:var(--cream);
+         background:var(--magenta);padding:7px 11px;margin-top:12px}
+.field.invalid .err-msg{display:inline-block}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+/* ══════ NAV BAR ══════ */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:900;
+     background:var(--cream);border-top:var(--edge);display:none}
+.nav-in{max-width:820px;margin:0 auto;padding:14px 24px;
+        display:flex;gap:12px;align-items:center}
+button{font-family:var(--display);font-size:1.05rem;text-transform:uppercase;
+       letter-spacing:.01em;border:var(--edge);border-radius:0;padding:13px 26px;
+       cursor:pointer;background:var(--cream);color:var(--ink);
+       transition:transform .13s ease,box-shadow .13s ease}
+.btn-primary{background:var(--ink);color:var(--lime);box-shadow:var(--pop-sm)}
+.btn-primary:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:var(--pop-sm)}
+.btn-ghost{background:var(--cream);color:var(--ink)}
+.btn-ghost:hover{background:var(--lime)}
+.spacer{flex:1}
+.saved{font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+       opacity:0;transition:opacity .3s;background:var(--lime);border:2px solid var(--ink);padding:4px 8px}
+.saved.show{opacity:1}
+
+/* ══════ DONE ══════ */
+.done{display:none;padding:clamp(60px,10vw,110px) 0 90px}
+.done.active{display:block;animation:rise .45s cubic-bezier(.2,.9,.2,1)}
+.done .stamp{display:inline-block;background:var(--lime);border:var(--edge);
+             box-shadow:var(--pop);padding:16px 22px;font-family:var(--display);
+             font-size:2.4rem;line-height:1;margin-bottom:28px;transform:rotate(-2deg)}
+.done h1{margin-bottom:22px}
+.done .lede{margin-bottom:0}
+.donebox{border:var(--edge);box-shadow:var(--pop);background:var(--ink);color:var(--cream);
+         padding:24px 22px;margin-top:36px}
+.donebox .tag{color:var(--lime);display:block;margin-bottom:9px}
+.donebox p{margin:0;font-size:.96rem}
+
+.banner{display:none;background:var(--magenta);color:var(--cream);border:var(--edge);
+        box-shadow:var(--pop-sm);padding:16px 18px;font-size:.95rem;font-weight:600;margin-bottom:22px}
+.banner.show{display:block}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .field{padding:18px 17px 16px}
+  .step-head{padding:22px 19px 20px;box-shadow:var(--pop-sm)}
+  button{padding:12px 18px;font-size:.95rem}
+  .nav-in{padding:12px 18px;gap:9px}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONFIG: paste your Google Apps Script Web App URL below.
+     Setup instructions are in README.md
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+  const ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+</script>
+
+<!-- cat artwork, defined once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cat" viewBox="0 0 64 64">
+    <g stroke="var(--catline,#0B0B0B)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M15 25 L12 4 L31 14 Z" fill="currentColor"/>
+      <path d="M49 25 L52 4 L33 14 Z" fill="currentColor"/>
+      <circle cx="32" cy="36" r="21" fill="currentColor"/>
+      <path d="M22 35 q4.5 -6 9 0" fill="none"/>
+      <path d="M33 35 q4.5 -6 9 0" fill="none"/>
+      <path d="M29 41 L35 41 L32 44.5 Z" fill="var(--catline,#0B0B0B)"/>
+      <path d="M32 44.5 q-3.5 3.5 -7 .5" fill="none"/>
+      <path d="M32 44.5 q3.5 3.5 7 .5" fill="none"/>
+      <path d="M1 36 L15 38 M1 44 L15 41.5" fill="none"/>
+      <path d="M63 36 L49 38 M63 44 L49 41.5" fill="none"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="topbar-row">
+      <div class="brandmark"><svg class="cat"><use href="#cat"/></svg> Onboarding Form</div>
+      <div class="stepcount" id="stepcount">01 / 05</div>
+    </div>
+    <div class="track"><div class="track-fill" id="trackfill"></div></div>
+  </div>
+</div>
+
+<div class="marquee" id="marquee">
+  <div class="mtrack">
+    <span>ONBOARDING <i class="dot">✦</i> TAKE YOUR TIME <i class="dot">✦</i> BE HONEST <i class="dot">✦</i> GO DEEP <i class="dot">✦</i> </span>
+    <span>ONBOARDING <i class="dot">✦</i> TAKE YOUR TIME <i class="dot">✦</i> BE HONEST <i class="dot">✦</i> GO DEEP <i class="dot">✦</i> </span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═══════════ INTRO ═══════════ -->
+  <section class="intro" id="intro">
+    <span class="tag">Personal brand / 2026</span>
+    <h1>Onboarding<br>Form</h1>
+    <p class="lede">The single form designed to help us define your positioning, shape your content strategy, and build a clear long-term vision for your personal brand.</p>
+    <p class="lede">Take your time, be honest, and go as deep as you can. The more we understand you, your goals, and your perspective, the better we can build a personal brand that feels authentic to you.</p>
+    <div class="stickers">
+      <span class="sticker rot-l">5 sections</span>
+      <span class="sticker pink rot-r">10 minutes tops</span>
+      <span class="sticker cyan rot-l2">Autosaves as you go</span>
+    </div>
+    <div class="catrow">
+      <div class="catbig"><svg class="cat"><use href="#cat"/></svg></div>
+      <div class="catbig b2"><svg class="cat"><use href="#cat"/></svg></div>
+      <div class="catbig b3"><svg class="cat"><use href="#cat"/></svg></div>
+    </div>
+    <div style="margin-top:38px">
+      <button class="btn-primary" onclick="start()">Let's go →</button>
+    </div>
+  </section>
+
+  <main id="main" style="display:none">
+  <form id="form" autocomplete="on" novalidate>
+
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- ═══════════ STEP 1 ═══════════ -->
+    <section class="step" data-step="1">
+      <div class="step-head">
+        <span class="cat-slot"><svg class="cat"><use href="#cat"/></svg></span>
+        <span class="tag">Section 01 / The basics</span>
+        <h2>First, the<br>admin bits</h2>
+        <p>So I know where to reach you, and what I'm working with.</p>
+      </div>
+
+      <div class="field">
+        <p class="q">Your full name <span class="req">*</span></p>
+        <input type="text" name="Full name" data-required placeholder="Krisha Kapur">
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Email <span class="req">*</span></p>
+        <p class="hint">Where I'll send reports, drafts and invoices.</p>
+        <input type="email" name="Email" data-required data-type="email" placeholder="you@email.com">
+        <div class="err-msg">That doesn't look like an email</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Instagram handle <span class="req">*</span></p>
+        <input type="text" name="Instagram handle" data-required placeholder="@yourhandle">
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">WhatsApp / phone</p>
+        <p class="hint">Optional. Only for quick day to day things.</p>
+        <input type="tel" name="Phone" placeholder="+91 ">
+      </div>
+
+      <div class="field">
+        <p class="q">Anywhere else you post?</p>
+        <p class="hint">Tick all that apply. Useful even if we're only working on Instagram.</p>
+        <div class="opts" data-multi>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="YouTube"><span>YouTube</span></label>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="LinkedIn"><span>LinkedIn</span></label>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="X / Twitter"><span>X / Twitter</span></label>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="Threads"><span>Threads</span></label>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="Snapchat"><span>Snapchat</span></label>
+          <label class="opt"><input type="checkbox" name="Other platforms" value="Just Instagram"><span>Just Instagram for now</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ STEP 2 ═══════════ -->
+    <section class="step" data-step="2">
+      <div class="step-head">
+        <span class="cat-slot"><svg class="cat"><use href="#cat"/></svg></span>
+        <span class="tag">Section 02 / You &amp; your goals</span>
+        <h2>What are we<br>building toward?</h2>
+        <p>Most important section on this form. Worth slowing down for.</p>
+      </div>
+
+      <div class="field">
+        <p class="q">Why now? <span class="req">*</span></p>
+        <p class="hint">What do you really want from growing this? Be honest. Brand deals, credibility, a career move, launching something, or simply building something that feels like yours. There's no right answer.</p>
+        <textarea name="Why now / goal" data-required placeholder="What would make this year feel like a win?"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">A year from now, what are you known for? <span class="req">*</span></p>
+        <p class="hint">Finish this sentence: "Oh, she's the one who ______."</p>
+        <textarea name="Known for in 12 months" data-required placeholder="The one who…"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">What's completely off-limits? <span class="req">*</span></p>
+        <p class="hint">Anything you never want your name associated with? Topics, opinions, people, or brands. Be honest. "Nothing off-limits" is totally fine too.</p>
+        <textarea name="Off-limits" data-required placeholder="e.g. politics, family, anything about my past relationships, alcohol brands…"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Existing brand deals or commitments?</p>
+        <textarea name="Existing brand deals" placeholder="Brand, rough timeline, and whether there's category exclusivity…"></textarea>
+      </div>
+
+      <div class="field">
+        <p class="q">How do you want to sound?</p>
+        <textarea name="Voice preferences" placeholder="Sounds like me: … / Never say: …"></textarea>
+      </div>
+    </section>
+
+    <!-- ═══════════ STEP 3 ═══════════ -->
+    <section class="step" data-step="3">
+      <div class="step-head">
+        <span class="cat-slot"><svg class="cat"><use href="#cat"/></svg></span>
+        <span class="tag">Section 03 / Your audience</span>
+        <h2>Who are we<br>talking to?</h2>
+        <p>Your gut read matters more than the analytics here.</p>
+      </div>
+
+      <div class="field">
+        <p class="q">Describe your ideal follower <span class="req">*</span></p>
+        <textarea name="Ideal follower" data-required placeholder="Who are they, and what do they want from someone like you?"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Three to five accounts you admire</p>
+        <p class="hint">Doesn't have to be your niche. Handles are fine, a word on why is even better.</p>
+        <textarea name="Accounts admired" placeholder="@handle, what you like about them"></textarea>
+      </div>
+
+      <div class="field">
+        <p class="q">Who feels like your competition?</p>
+        <textarea name="Competitors" placeholder="@handle, does X well, but…"></textarea>
+      </div>
+
+      <div class="field">
+        <p class="q">What's the DM you get over and over?</p>
+        <p class="hint">The question people keep asking you is usually your best content pillar, fully formed. Paste real examples if you have them.</p>
+        <textarea name="Common DMs" placeholder="People always ask me…"></textarea>
+      </div>
+    </section>
+
+    <!-- ═══════════ STEP 4 ═══════════ -->
+    <section class="step" data-step="4">
+      <div class="step-head">
+        <span class="cat-slot"><svg class="cat"><use href="#cat"/></svg></span>
+        <span class="tag">Section 04 / How we'll work</span>
+        <h2>Approvals<br>&amp; logistics</h2>
+        <p>Boring section. Also the one that stops things getting stuck later.</p>
+      </div>
+
+      <div class="field">
+        <p class="q">Who has the final yes on a post? <span class="req">*</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Approver" data-required value="Just me"><span>Just me</span></label>
+          <label class="opt"><input type="radio" name="Approver" value="Me + manager/agency"><span>Me, plus my manager or agency</span></label>
+          <label class="opt"><input type="radio" name="Approver" value="Me + family/partner"><span>Me, plus family or my partner</span></label>
+          <label class="opt"><input type="radio" name="Approver" value="Someone else"><span>Someone else</span></label>
+        </div>
+        <div class="err-msg">Pick one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">If it's someone else, who are they and how do I reach them?</p>
+        <input type="text" name="Approver details" placeholder="Name, role, phone or email">
+      </div>
+
+      <div class="field">
+        <p class="q">How fast can you approve a draft? <span class="req">*</span></p>
+        <p class="hint">Be honest rather than generous. I'll build the calendar around your real speed.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Approval turnaround" data-required value="Same day"><span>Same day</span></label>
+          <label class="opt"><input type="radio" name="Approval turnaround" value="Within 24 hours"><span>Within 24 hours</span></label>
+          <label class="opt"><input type="radio" name="Approval turnaround" value="Within 48 hours"><span>Within 48 hours</span></label>
+          <label class="opt"><input type="radio" name="Approval turnaround" value="A few days"><span>Give me a few days</span></label>
+        </div>
+        <div class="err-msg">Pick one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Can I get collaborator access to your Instagram? <span class="req">*</span></p>
+        <p class="hint">Via Meta Business Suite. It lets me schedule and pull proper analytics without ever needing your password.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="IG access" data-required value="Yes, ready to set up"><span>Yes, happy to set that up</span></label>
+          <label class="opt"><input type="radio" name="IG access" value="Yes, but need help"><span>Yes, but walk me through it</span></label>
+          <label class="opt"><input type="radio" name="IG access" value="Prefer to post myself"><span>I'd rather post everything myself</span></label>
+        </div>
+        <div class="err-msg">Pick one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Where should we keep files?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="File storage" value="Google Drive"><span>Google Drive</span></label>
+          <label class="opt"><input type="radio" name="File storage" value="Dropbox"><span>Dropbox</span></label>
+          <label class="opt"><input type="radio" name="File storage" value="Notion"><span>Notion</span></label>
+          <label class="opt"><input type="radio" name="File storage" value="No preference"><span>No preference, you pick</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <p class="q">Best way to reach you day to day? <span class="req">*</span></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Preferred channel" data-required value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="opt"><input type="radio" name="Preferred channel" value="Email"><span>Email</span></label>
+          <label class="opt"><input type="radio" name="Preferred channel" value="Instagram DM"><span>Instagram DM</span></label>
+          <label class="opt"><input type="radio" name="Preferred channel" value="Phone call"><span>Just call me</span></label>
+        </div>
+        <div class="err-msg">Pick one</div>
+      </div>
+    </section>
+
+    <!-- ═══════════ STEP 5 ═══════════ -->
+    <section class="step" data-step="5">
+      <div class="step-head">
+        <span class="cat-slot"><svg class="cat"><use href="#cat"/></svg></span>
+        <span class="tag">Section 05 / The scoreboard</span>
+        <h2>How we'll know<br><span class="outline">it worked</span></h2>
+        <p>Last section. This is the bit I get measured against.</p>
+      </div>
+
+      <div class="banner" id="banner"></div>
+
+      <div class="field">
+        <p class="q">What does "this is working" look like? <span class="req">*</span></p>
+        <p class="hint">In numbers if you can. Followers, views, saves, or inbound brand enquiries per month.</p>
+        <textarea name="Definition of success" data-required placeholder="In 90 days, I'd be happy if…"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">Your best-ever numbers so far <span class="req">*</span></p>
+        <p class="hint">Highest follower count you've hit, your best-performing post's reach, and the best engagement you've seen. Check Instagram Insights. Rough numbers are fine, screenshots are even better (send those separately).</p>
+        <textarea name="Peak metrics" data-required placeholder="Peak: … followers / Best post: … views / Typical engagement: …"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">And where are you right now? <span class="req">*</span></p>
+        <p class="hint">Current follower count, and roughly what a normal post does these days. This is our starting line.</p>
+        <textarea name="Current metrics" data-required placeholder="Currently at … followers, a normal post gets around … views"></textarea>
+        <div class="err-msg">Don't skip this one</div>
+      </div>
+
+      <div class="field">
+        <p class="q">How often do you want to hear how it's going?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Reporting preference" value="Monthly written report"><span>Monthly written report</span></label>
+          <label class="opt"><input type="radio" name="Reporting preference" value="Monthly call"><span>Monthly call</span></label>
+          <label class="opt"><input type="radio" name="Reporting preference" value="Both"><span>Both. Report, then a call to walk through it</span></label>
+          <label class="opt"><input type="radio" name="Reporting preference" value="Weekly light update"><span>A light update every week</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <p class="q">Anything else I should know?</p>
+        <p class="hint">Anything that didn't fit above. Worries, bad experiences with people managing your content before, things you're excited about.</p>
+        <textarea name="Anything else" placeholder="Optional. Usually the most useful box on this form."></textarea>
+      </div>
+    </section>
+
+  </form>
+  </main>
+
+  <!-- ═══════════ DONE ═══════════ -->
+  <section class="done" id="done">
+    <div class="stamp">✦ THAT'S IT ✦</div>
+    <h1>Answers<br><span class="outline">received.</span></h1>
+    <p class="lede">I'll read every line of this properly, audit your account, and come back with a first content plan before our kickoff call.</p>
+    <div class="catrow">
+      <div class="catbig"><svg class="cat"><use href="#cat"/></svg></div>
+      <div class="catbig b2"><svg class="cat"><use href="#cat"/></svg></div>
+    </div>
+    <div class="donebox">
+      <span class="tag">What happens next</span>
+      <p>You don't need to do anything else right now. If I need to dig into any of your answers, I'll message you on whichever channel you picked. You can close this tab.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav" id="nav">
+  <div class="nav-in">
+    <button type="button" class="btn-ghost" id="backBtn" onclick="go(-1)">← Back</button>
+    <div class="spacer"></div>
+    <span class="saved" id="savedFlag">Saved</span>
+    <button type="button" class="btn-primary" id="nextBtn" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEY = 'pb-discovery-draft-v1';
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const TOTAL = steps.length;
+  let cur = 0;
+  let sending = false;
+
+  const el = {
+    topbar: document.getElementById('topbar'),
+    marquee: document.getElementById('marquee'),
+    intro: document.getElementById('intro'),
+    main: document.getElementById('main'),
+    nav: document.getElementById('nav'),
+    done: document.getElementById('done'),
+    fill: document.getElementById('trackfill'),
+    count: document.getElementById('stepcount'),
+    back: document.getElementById('backBtn'),
+    next: document.getElementById('nextBtn'),
+    banner: document.getElementById('banner'),
+    saved: document.getElementById('savedFlag'),
+    form: document.getElementById('form')
+  };
+
+  /* ---------- storage (guarded, degrades silently) ---------- */
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({step:cur, data:collect()}));
+      el.saved.classList.add('show');
+      clearTimeout(save._t);
+      save._t = setTimeout(()=>el.saved.classList.remove('show'), 1400);
+    }catch(e){}
+  }
+  function restore(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){ return null; }
+  }
+  function clearSave(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  /* ---------- collect answers ---------- */
+  function collect(){
+    const out = {};
+    const seen = {};
+    el.form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f=>{
+      const n = f.name;
+      if(n === 'website') return;
+      if(f.type === 'checkbox'){
+        if(!seen[n]){ seen[n] = []; }
+        if(f.checked) seen[n].push(f.value);
+      } else if(f.type === 'radio'){
+        if(f.checked) out[n] = f.value;
+        else if(!(n in out)) out[n] = out[n] || '';
+      } else {
+        out[n] = f.value.trim();
+      }
+    });
+    Object.keys(seen).forEach(k => out[k] = seen[k].join(', '));
+    return out;
+  }
+
+  function apply(data){
+    if(!data) return;
+    el.form.querySelectorAll('input[name], textarea[name], select[name]').forEach(f=>{
+      const v = data[f.name];
+      if(v === undefined || v === '') return;
+      if(f.type === 'checkbox'){
+        if(String(v).split(', ').indexOf(f.value) > -1) f.checked = true;
+      } else if(f.type === 'radio'){
+        if(f.value === v) f.checked = true;
+      } else {
+        f.value = v;
+      }
+    });
+    syncPills();
+  }
+
+  /* ---------- selected-state pills ---------- */
+  function syncPills(){
+    document.querySelectorAll('.opt').forEach(o=>{
+      const i = o.querySelector('input');
+      o.classList.toggle('sel', i && i.checked);
+    });
+  }
+
+  /* ---------- validation ---------- */
+  function validate(idx){
+    let ok = true;
+    const step = steps[idx];
+    step.querySelectorAll('.field').forEach(field=>{
+      const reqInput = field.querySelector('[data-required]');
+      if(!reqInput) return;
+      let filled = false;
+      if(reqInput.type === 'radio'){
+        filled = !!field.querySelector('input[type=radio]:checked');
+      } else {
+        filled = reqInput.value.trim().length > 0;
+        if(filled && reqInput.dataset.type === 'email'){
+          filled = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reqInput.value.trim());
+        }
+      }
+      field.classList.toggle('invalid', !filled);
+      if(!filled && ok){
+        ok = false;
+        setTimeout(()=>{
+          field.scrollIntoView({behavior:'smooth', block:'center'});
+          const focusable = field.querySelector('input,textarea');
+          if(focusable && focusable.type !== 'radio' && focusable.type !== 'checkbox') focusable.focus({preventScroll:true});
+        }, 60);
+      }
+    });
+    return ok;
+  }
+
+  /* ---------- navigation ---------- */
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  function render(){
+    steps.forEach((s,i)=> s.classList.toggle('active', i === cur));
+    el.fill.style.width = ((cur+1)/TOTAL*100) + '%';
+    el.count.textContent = pad(cur+1) + ' / ' + pad(TOTAL);
+    el.back.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    el.next.textContent = cur === TOTAL-1 ? 'Send it ✦' : 'Next →';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  window.go = function(dir){
+    if(sending) return;
+    if(dir > 0 && !validate(cur)) return;
+    if(dir > 0 && cur === TOTAL-1){ submit(); return; }
+    cur = Math.max(0, Math.min(TOTAL-1, cur + dir));
+    save();
+    render();
+  };
+
+  window.start = function(){
+    el.intro.style.display = 'none';
+    el.marquee.style.display = 'none';
+    el.main.style.display = 'block';
+    el.nav.style.display = 'block';
+    el.topbar.style.display = 'block';
+    const prev = restore();
+    if(prev){ apply(prev.data); cur = Math.min(prev.step || 0, TOTAL-1); }
+    render();
+  };
+
+  /* ---------- submit ---------- */
+  async function submit(){
+    if(!ENDPOINT || ENDPOINT.indexOf('PASTE_YOUR') === 0){
+      show('This form isn’t connected to its backend yet. (Developer: set the ENDPOINT value in index.html.)');
+      return;
+    }
+    const hp = el.form.querySelector('input[name=website]');
+    if(hp && hp.value){ finish(); return; }
+
+    sending = true;
+    el.next.disabled = true;
+    el.next.textContent = 'Sending…';
+    el.banner.classList.remove('show');
+
+    const payload = collect();
+    payload['User agent'] = navigator.userAgent;
+
+    try{
+      // text/plain avoids a CORS preflight, which Apps Script cannot answer
+      await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      finish();
+    }catch(err){
+      try{
+        await fetch(ENDPOINT, {
+          method:'POST',
+          mode:'no-cors',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify(payload)
+        });
+        finish();
+      }catch(e2){
+        sending = false;
+        el.next.disabled = false;
+        el.next.textContent = 'Send it ✦';
+        show('Something went wrong sending your answers. Check your connection and try again. Nothing you typed has been lost.');
+      }
+    }
+  }
+
+  function finish(){
+    clearSave();
+    el.main.style.display = 'none';
+    el.nav.style.display = 'none';
+    el.topbar.style.display = 'none';
+    el.done.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function show(msg){
+    el.banner.textContent = msg;
+    el.banner.classList.add('show');
+    el.banner.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  /* ---------- listeners ---------- */
+  el.form.addEventListener('input', ()=>{ save(); });
+  el.form.addEventListener('change', ()=>{ syncPills(); save(); });
+  el.form.addEventListener('submit', e => e.preventDefault());
+
+  el.form.addEventListener('input', e=>{
+    const f = e.target.closest('.field');
+    if(f) f.classList.remove('invalid');
+  });
+  el.form.addEventListener('change', e=>{
+    const f = e.target.closest('.field');
+    if(f) f.classList.remove('invalid');
+  });
+
+  window.addEventListener('beforeunload', e=>{
+    if(el.main.style.display === 'block' && !sending){
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
